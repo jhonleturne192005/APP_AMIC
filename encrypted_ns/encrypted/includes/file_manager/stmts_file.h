@@ -1,6 +1,6 @@
 #include <string>
 #include <vector>
-#include "stmts_structs.h"
+#include "utils/stmts_structs.h"
 
 
 using namespace std;

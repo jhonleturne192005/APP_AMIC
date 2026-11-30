@@ -4,10 +4,10 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include "stmts_file.h"
+#include "file_manager/stmts_file.h"
 #include <vector>
 #include <filesystem>
-#include "stmts_meths.h"
+#include "utils/stmts_meths.h"
 
 using namespace std;
 namespace fs = filesystem;

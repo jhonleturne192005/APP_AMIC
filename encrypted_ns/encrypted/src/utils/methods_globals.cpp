@@ -4,10 +4,11 @@
 #include <cstdlib>
 #include <string>
 #include <vector>
-#include "stmts_meths.h"
-#include "stmts_trim.h"
+#include "utils/stmts_meths.h"
+#include "utils/stmts_trim.h"
 #include <filesystem>
-#include "data_static.h"
+#include "utils/data_static.h"
+#include <cstring>
 
 using namespace std;
 namespace fs = filesystem;

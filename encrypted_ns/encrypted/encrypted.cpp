@@ -3,17 +3,21 @@
 
 #include <iostream>
 //#include <openssl/aes.h>
-#include "stmts_meths.h"
-#include "stmts_encr.h"
+#include "utils/stmts_meths.h"
+#include "encrypted/stmts_encr.h"
 #include <stdlib.h>
-#include "stmts_ossl.h"
+#include "b64/stmts_ossl.h"
 
+#ifdef _MSC_VER
 #include <openssl/applink.c> 
+#endif
+#include <cstring>
+
 #include <openssl/bio.h>
 
-#include "stmts_file.h"
-#include "stmts_trim.h"
-#include "data_static.h"
+#include "file_manager/stmts_file.h"
+#include "utils/stmts_trim.h"
+#include "utils/data_static.h"
 
 
 using namespace std;
@@ -23,12 +27,20 @@ void cambio(int* a);
 
 int main()
 {
-    srand(time(0));
+#if defined(_WIN64)
+    std::cout << "Compilado como: x64\n";
+#elif defined(_WIN32)
+    std::cout << "Compilado como: x86\n";
+    std::cout << "Error!! Tiene que estar compilado en 64 bits\n";
+    return;
+#endif
+
+    srand(time(0)); //aleatoriedad
     std::cout << "Hello World!\n";
     success_openssl();
     char* name = create_name();
     printf("%s\n", name);
-    //create_key();
+    create_key();
 
     //generate_iv();
 
@@ -273,9 +285,6 @@ string m_generate_key() {
 }
 
 
-
-
-
 void encrypt_and_decrypt_data_test() {
     unsigned char* text = (unsigned char*)"The quick brown fox jumps over the lazy dog";
     unsigned char ciphertext[128];
@@ -314,6 +323,9 @@ void encrypt_and_decrypt_data_test() {
     decryptedtext[decryptedtext_len] = '\0';
     printf("longitud actual (bytes): %d\n", decryptedtext_len);
     printf("texto descifrado: %s\n", decryptedtext);
+
+    free(key);
+    free(iv);
 }
 
 

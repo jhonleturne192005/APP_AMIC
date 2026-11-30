@@ -1,7 +1,7 @@
 @echo off
 
 echo Eliminando archivos de compilación....
-cd build
+cd build/windows/
 
 :: ===== BLOQUE DE COMENTARIOS =====
 :: /a-d Excluye directorios (carpetas)
@@ -14,10 +14,10 @@ echo File count = %cnt%
 
 if %cnt% gtr 0 (
     echo Existen archivos
-    goto delp
+    goto :delp
 ) else (
     echo Pueden existir careptas vacias, analizando....
-    goto delete_empty_folders
+    goto :delete_empty_folders
 )
 
 :: ===== BLOQUE DE COMENTARIOS =====

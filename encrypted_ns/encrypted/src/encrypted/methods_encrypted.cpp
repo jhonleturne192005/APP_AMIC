@@ -8,15 +8,16 @@
 //
 #include <stdlib.h>
 #include <cstdio>
-#include "stmts_meths.h"
-#include "stmts_encr.h"
+#include "utils/stmts_meths.h"
+#include "encrypted/stmts_encr.h"
 #include <iostream>
 
-#include "stmts_file.h"
-#include "data_static.h"
+#include "file_manager/stmts_file.h"
+#include "utils/data_static.h"
 
 //#include "stmts_structs.h"
 #include <fstream>
+#include <cstdlib>
 
 
 using namespace std;
@@ -32,9 +33,10 @@ void success_openssl() {
 
 unsigned char* create_key() {
 	printf("Algoritmo: AES\n");
-	unsigned char key[32]; //256 bits
-
-	if (!RAND_bytes(key, sizeof(key))) {
+	//unsigned char key[32]; //256 bits
+	unsigned char *key= (unsigned char*) malloc(sizeof(unsigned char)*32);
+	
+	if (!RAND_bytes(key, 32)) {
 		cerr << "Error generando clave\n";
 		return NULL;
 	}
@@ -117,7 +119,6 @@ int encrypt_test(unsigned char* plaintext, int plaintext_len, unsigned char* key
 
 	//printf("longitud actual (bytes): %d\n", ciphertext_len);
 	//printf("texto cifrado: %s\n", ciphertext);
-
 
 	/* Limpiar */
 	EVP_CIPHER_CTX_free(ctx);
